@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'screens/home_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/gradient_background.dart';
 
@@ -20,7 +20,7 @@ class DoDayApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
       builder: (context, child) => GradientBackground(child: child!),
-      home: const HomeScreen(),
+      home: const SplashScreen(),
     );
   }
 }
