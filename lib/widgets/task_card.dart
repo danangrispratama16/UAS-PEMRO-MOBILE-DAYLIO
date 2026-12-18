@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import '../models/task.dart';
 import '../theme/app_colors.dart';
 
@@ -20,8 +20,16 @@ class TaskCard extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: AppColors.dusk,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.heather.withValues(alpha: 0.10),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -34,12 +42,12 @@ class TaskCard extends StatelessWidget {
               shape: BoxShape.circle,
               color: done ? AppColors.verdigris : null,
               border: Border.all(
-                color: done ? AppColors.verdigris : AppColors.ash,
+                color: done ? AppColors.verdigris : AppColors.textMuted,
                 width: 2,
               ),
             ),
             child: done
-                ? const Icon(Icons.check, size: 16, color: AppColors.ink)
+                ? const Icon(Icons.check, size: 16, color: Colors.white)
                 : null,
           ),
         ),
@@ -47,13 +55,13 @@ class TaskCard extends StatelessWidget {
           task.title,
           style: TextStyle(
             fontSize: 16,
-            color: done ? AppColors.ash : AppColors.mist,
+            color: done ? AppColors.textMuted : AppColors.ink,
             decoration: done ? TextDecoration.lineThrough : null,
           ),
         ),
         subtitle: Text(
           '${task.category}, ${DateFormat('HH.mm').format(task.dueDate)}',
-          style: const TextStyle(fontSize: 13, color: AppColors.ash),
+          style: const TextStyle(fontSize: 13, color: AppColors.textMuted),
         ),
         trailing: done
             ? null

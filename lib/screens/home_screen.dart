@@ -53,13 +53,13 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
+          padding: const EdgeInsets.fromLTRB(48, 24, 24, 0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 DateFormat('EEEE, d MMMM', 'id_ID').format(DateTime.now()),
-                style: const TextStyle(fontSize: 14, color: AppColors.ash),
+                style: const TextStyle(fontSize: 14, color: AppColors.textMuted),
               ),
               const Text(
                 'Hari ini',
@@ -68,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 8),
               Text(
                 '$done dari $total selesai',
-                style: const TextStyle(fontSize: 14, color: AppColors.ash),
+                style: const TextStyle(fontSize: 14, color: AppColors.textMuted),
               ),
               const SizedBox(height: 8),
               ClipRRect(
@@ -76,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: LinearProgressIndicator(
                   value: total == 0 ? 0 : done / total,
                   minHeight: 6,
-                  backgroundColor: AppColors.plumSmoke,
+                  backgroundColor:  AppColors.track,
                   color: AppColors.verdigris,
                 ),
               ),
@@ -92,11 +92,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _filter = label),
                       selectedColor: AppColors.heather,
-                      backgroundColor: AppColors.plumSmoke,
+                      backgroundColor:  AppColors.chip,
                       side: BorderSide.none,
                       shape: const StadiumBorder(),
                       labelStyle: TextStyle(
-                        color: selected ? AppColors.ink : AppColors.mist,
+                        color: AppColors.ink,
                         fontWeight:
                             selected ? FontWeight.w600 : FontWeight.w400,
                       ),
@@ -110,7 +110,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ? const Center(
                         child: Text(
                           'Belum ada tugas',
-                          style: TextStyle(color: AppColors.ash),
+                          style: TextStyle(color: AppColors.textMuted),
                         ),
                       )
                     : ListView.builder(

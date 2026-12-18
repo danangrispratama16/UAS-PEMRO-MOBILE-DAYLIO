@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/app_colors.dart';
-import 'home_screen.dart';
+import 'main_shell.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -24,7 +24,7 @@ class SplashScreen extends StatelessWidget {
               const SizedBox(height: 4),
               const Text(
                 'Satu hari, satu daftar.',
-                style: TextStyle(fontSize: 15, color: AppColors.ash),
+                style: TextStyle(fontSize: 15, color: AppColors.textMuted),
               ),
               const Spacer(),
               SizedBox(
@@ -32,7 +32,7 @@ class SplashScreen extends StatelessWidget {
                 height: 56,
                 child: FilledButton(
                   onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const HomeScreen()),
+                    MaterialPageRoute(builder: (_) => const  MainShell()),
                   ),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.heather,

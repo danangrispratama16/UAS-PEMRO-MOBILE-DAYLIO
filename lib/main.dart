@@ -18,7 +18,7 @@ class DoDayApp extends StatelessWidget {
     return MaterialApp(
       title: 'Do Day',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.dark,
+      theme: AppTheme.light,
       builder: (context, child) => GradientBackground(child: child!),
       home: const SplashScreen(),
     );
