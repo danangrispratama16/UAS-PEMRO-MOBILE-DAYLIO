@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'screens/home_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/gradient_background.dart';
 
-void main() => runApp(const DoDayApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('id_ID');
+  runApp(const DoDayApp());
+}
 
 class DoDayApp extends StatelessWidget {
   const DoDayApp({super.key});
@@ -14,7 +20,7 @@ class DoDayApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark,
       builder: (context, child) => GradientBackground(child: child!),
-      home: const Scaffold(body: Center(child: Text('Do Day'))),
+      home: const HomeScreen(),
     );
   }
 }
