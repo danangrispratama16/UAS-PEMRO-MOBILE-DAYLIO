@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1260" viewBox="0 0 1640 1260" font-family="Poppins, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect id="canvas" width="1640" height="1260" fill="#0E0C13"/>
+
+<g id="1-splash" transform="translate(40,60)">
+<text y="-16" font-size="14" fill="#9B93AB">1. Splash</text>
+<rect width="360" height="720" rx="28" fill="url(#bg)"/>
+<g transform="translate(26,130) scale(.6)">
+<path d="M150 296 C150 214 362 214 362 296" fill="none" stroke="#EAE4F0" stroke-width="10" stroke-linecap="round"/>
+<line x1="236" y1="282" x2="352" y2="92" stroke="#EAE4F0" stroke-width="14" stroke-linecap="round"/>
+<circle cx="352" cy="92" r="13" fill="#D2A05E"/>
+<path d="M146 300 H366 L336 434 Q334 444 322 444 H190 Q178 444 176 434 Z" fill="#EAE4F0"/>
+<ellipse cx="256" cy="300" rx="110" ry="22" fill="#C9BFD6"/>
+<ellipse cx="256" cy="300" rx="94" ry="14" fill="#2E2740"/>
+<path d="M268 374 L292 398 L336 346" fill="none" stroke="#2E2740" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206 292 C192 328 184 358 188 394" fill="none" stroke="#C77D92" stroke-width="15" stroke-linecap="round"/>
+<path d="M222 292 C208 330 202 360 206 400" fill="none" stroke="#C77D92" stroke-width="15" stroke-linecap="round"/>
+<path d="M238 292 C226 330 222 362 226 404" fill="none" stroke="#C77D92" stroke-width="15" stroke-linecap="round"/>
+<path d="M254 294 C246 328 244 358 248 396" fill="none" stroke="#C77D92" stroke-width="15" stroke-linecap="round"/>
+<rect x="200" y="276" width="64" height="22" rx="10" fill="#2E2740" transform="rotate(-28 232 287)"/>
+<circle cx="176" cy="150" r="14" fill="#EAE4F0" opacity=".55"/>
+<circle cx="214" cy="116" r="8" fill="#EAE4F0" opacity=".55"/>
+<circle cx="150" cy="198" r="6" fill="#EAE4F0" opacity=".55"/>
+</g>
+<text x="180" y="450" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="44" fill="#EAE4F0">Do Day</text>
+<text x="180" y="484" text-anchor="middle" font-size="15" fill="#9B93AB">Satu hari, satu daftar.</text>
+<rect x="24" y="636" width="312" height="56" rx="16" fill="#9C84C4"/>
+<text x="180" y="670" text-anchor="middle" font-size="16" font-weight="600" fill="#15121C">Mulai</text>
+</g>
+
+<g id="2-home" transform="translate(440,60)">
+<text y="-16" font-size="14" fill="#9B93AB">2. Beranda</text>
+<rect width="360" height="720" rx="28" fill="url(#bg)"/>
+<text x="24" y="64" font-size="14" fill="#9B93AB">Jumat, 18 Desember</text>
+<text x="24" y="106" font-family="Poppins, sans-serif" font-weight="600" font-size="36" fill="#EAE4F0">Hari ini</text>
+<text x="24" y="136" font-size="14" fill="#9B93AB">2 dari 4 selesai</text>
+<rect x="24" y="148" width="312" height="6" rx="3" fill="#2E2740"/>
+<rect x="24" y="148" width="156" height="6" rx="3" fill="#5E9A98"/>
+<rect x="24" y="180" width="72" height="34" rx="17" fill="#9C84C4"/><text x="60" y="202" text-anchor="middle" font-size="14" font-weight="600" fill="#15121C">Semua</text>
+<rect x="104" y="180" width="72" height="34" rx="17" fill="#2E2740" stroke="#4A4160"/><text x="140" y="202" text-anchor="middle" font-size="14" fill="#EAE4F0">Aktif</text>
+<rect x="184" y="180" width="80" height="34" rx="17" fill="#2E2740" stroke="#4A4160"/><text x="224" y="202" text-anchor="middle" font-size="14" fill="#EAE4F0">Selesai</text>
+<g id="task-1"><rect x="20" y="234" width="320" height="76" rx="16" fill="#201B2B"/><circle cx="48" cy="272" r="11" fill="none" stroke="#9B93AB" stroke-width="2"/><text x="72" y="268" font-size="16" fill="#EAE4F0">Laporan UAS mobile</text><text x="72" y="290" font-size="13" fill="#9B93AB">Kuliah, 19.00</text><circle cx="316" cy="272" r="6" fill="#C25560"/></g>
+<g id="task-2"><rect x="20" y="322" width="320" height="76" rx="16" fill="#201B2B"/><circle cx="48" cy="360" r="11" fill="none" stroke="#9B93AB" stroke-width="2"/><text x="72" y="356" font-size="16" fill="#EAE4F0">Push commit hari ini</text><text x="72" y="378" font-size="13" fill="#9B93AB">Kuliah, 21.00</text><circle cx="316" cy="360" r="6" fill="#D2A05E"/></g>
+<g id="task-3"><rect x="20" y="410" width="320" height="76" rx="16" fill="#201B2B"/><circle cx="48" cy="448" r="11" fill="#5E9A98"/><path d="M42 448 L46 452 L54 443" fill="none" stroke="#15121C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="444" font-size="16" fill="#9B93AB" text-decoration="line-through">Beli kopi bubuk</text><text x="72" y="466" font-size="13" fill="#6E6680">Pribadi, 16.00</text></g>
+<g id="task-4"><rect x="20" y="498" width="320" height="76" rx="16" fill="#201B2B"/><circle cx="48" cy="536" r="11" fill="#5E9A98"/><path d="M42 536 L46 540 L54 531" fill="none" stroke="#15121C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="72" y="532" font-size="16" fill="#9B93AB" text-decoration="line-through">Olahraga sore</text><text x="72" y="554" font-size="13" fill="#6E6680">Pribadi, 17.30</text></g>
+<circle cx="296" cy="652" r="30" fill="#C77D92"/>
+<path d="M296 638 V666 M282 652 H310" stroke="#15121C" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+
+<g id="3-tambah-tugas" transform="translate(840,60)">
+<text y="-16" font-size="14" fill="#9B93AB">3. Tugas baru (kondisi error)</text>
+<rect width="360" height="720" rx="28" fill="url(#bg)"/>
+<path d="M40 62 L28 74 L40 86 M28 74 H52" fill="none" stroke="#EAE4F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="82" font-family="Poppins, sans-serif" font-weight="600" font-size="26" fill="#EAE4F0">Tugas baru</text>
+<text x="24" y="130" font-size="13" fill="#9B93AB">Judul</text>
+<rect x="24" y="140" width="312" height="52" rx="12" fill="#201B2B" stroke="#C25560" stroke-width="1.5"/>
+<text x="40" y="172" font-size="15" fill="#6E6680">Contoh: Kerjakan laporan</text>
+<text x="24" y="212" font-size="12" fill="#C25560">Judul tidak boleh kosong</text>
+<text x="24" y="252" font-size="13" fill="#9B93AB">Deskripsi</text>
+<rect x="24" y="262" width="312" height="96" rx="12" fill="#201B2B" stroke="#2E2740"/>
+<text x="40" y="294" font-size="15" fill="#6E6680">Tambahkan catatan (opsional)</text>
+<text x="24" y="386" font-size="13" fill="#9B93AB">Tanggal dan jam</text>
+<rect x="24" y="396" width="150" height="52" rx="12" fill="#201B2B" stroke="#2E2740"/><text x="40" y="428" font-size="15" fill="#EAE4F0">20 Des 2026</text>
+<rect x="186" y="396" width="150" height="52" rx="12" fill="#201B2B" stroke="#2E2740"/><text x="202" y="428" font-size="15" fill="#EAE4F0">19.00</text>
+<text x="24" y="476" font-size="13" fill="#9B93AB">Kategori</text>
+<rect x="24" y="486" width="76" height="34" rx="17" fill="#9C84C4"/><text x="62" y="508" text-anchor="middle" font-size="14" font-weight="600" fill="#15121C">Kuliah</text>
+<rect x="108" y="486" width="76" height="34" rx="17" fill="#2E2740" stroke="#4A4160"/><text x="146" y="508" text-anchor="middle" font-size="14" fill="#EAE4F0">Pribadi</text>
+<rect x="192" y="486" width="64" height="34" rx="17" fill="#2E2740" stroke="#4A4160"/><text x="224" y="508" text-anchor="middle" font-size="14" fill="#EAE4F0">Kerja</text>
+<text x="24" y="548" font-size="13" fill="#9B93AB">Prioritas</text>
+<rect x="24" y="558" width="76" height="34" rx="17" fill="#2E2740" stroke="#4A4160"/><text x="62" y="580" text-anchor="middle" font-size="14" fill="#EAE4F0">Rendah</text>
+<rect x="108" y="558" width="76" height="34" rx="17" fill="#D2A05E"/><text x="146" y="580" text-anchor="middle" font-size="14" font-weight="600" fill="#15121C">Sedang</text>
+<rect x="192" y="558" width="76" height="34" rx="17" fill="#2E2740" stroke="#4A4160"/><text x="230" y="580" text-anchor="middle" font-size="14" fill="#EAE4F0">Tinggi</text>
+<rect x="24" y="640" width="312" height="56" rx="16" fill="#9C84C4"/>
+<text x="180" y="674" text-anchor="middle" font-size="16" font-weight="600" fill="#15121C">Simpan tugas</text>
+</g>
+
+<g id="4-detail" transform="translate(1240,60)">
+<text y="-16" font-size="14" fill="#9B93AB">4. Detail tugas</text>
+<rect width="360" height="720" rx="28" fill="url(#bg)"/>
+<path d="M40 62 L28 74 L40 86 M28 74 H52" fill="none" stroke="#EAE4F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="140" font-family="Poppins, sans-serif" font-weight="600" font-size="25" fill="#EAE4F0">Laporan UAS mobile</text>
+<rect x="24" y="160" width="116" height="28" rx="14" fill="#2E2740"/><text x="82" y="179" text-anchor="middle" font-size="13" fill="#D2A05E">Belum selesai</text>
+<rect x="20" y="214" width="320" height="130" rx="16" fill="#201B2B"/>
+<text x="40" y="248" font-size="13" fill="#9B93AB">Tenggat</text><text x="320" y="248" text-anchor="end" font-size="15" fill="#EAE4F0">Sabtu, 19 Des, 19.00</text>
+<text x="40" y="284" font-size="13" fill="#9B93AB">Kategori</text><text x="320" y="284" text-anchor="end" font-size="15" fill="#EAE4F0">Kuliah</text>
+<text x="40" y="320" font-size="13" fill="#9B93AB">Prioritas</text><circle cx="262" cy="315" r="6" fill="#C25560"/><text x="320" y="320" text-anchor="end" font-size="15" fill="#EAE4F0">Tinggi</text>
+<text x="24" y="384" font-size="13" fill="#9B93AB">Catatan</text>
+<text x="24" y="412" font-size="13" fill="#EAE4F0">Tulis bab implementasi dan lampirkan</text>
+<text x="24" y="436" font-size="13" fill="#EAE4F0">diagram sebelum dikumpulkan.</text>
+<rect x="24" y="560" width="312" height="56" rx="16" fill="#5E9A98"/><text x="180" y="594" text-anchor="middle" font-size="16" font-weight="600" fill="#15121C">Tandai selesai</text>
+<rect x="24" y="632" width="150" height="52" rx="16" fill="none" stroke="#9C84C4" stroke-width="1.5"/><text x="99" y="664" text-anchor="middle" font-size="15" fill="#9C84C4">Edit</text>
+<rect x="186" y="632" width="150" height="52" rx="16" fill="none" stroke="#C25560" stroke-width="1.5"/><text x="261" y="664" text-anchor="middle" font-size="15" fill="#C25560">Hapus</text>
+</g>
+
+<g id="5-dialog-validasi" transform="translate(40,860)">
+<text y="-16" font-size="14" fill="#9B93AB">5. Dialog validasi</text>
+<rect width="360" height="300" rx="20" fill="#0A080D"/>
+<rect x="24" y="40" width="312" height="220" rx="24" fill="#2E2740"/>
+<circle cx="60" cy="86" r="16" fill="#C25560"/><text x="60" y="93" text-anchor="middle" font-size="20" font-weight="700" fill="#15121C">!</text>
+<text x="48" y="140" font-family="Poppins, sans-serif" font-weight="600" font-size="22" fill="#EAE4F0">Judul belum diisi</text>
+<text x="48" y="164" font-size="13" fill="#9B93AB">Isi judul tugas dulu</text><text x="48" y="182" font-size="13" fill="#9B93AB">sebelum menyimpan.</text>
+<rect x="48" y="196" width="264" height="44" rx="14" fill="#9C84C4"/><text x="180" y="224" text-anchor="middle" font-size="15" font-weight="600" fill="#15121C">Isi judul</text>
+</g>
+
+<g id="6-dialog-hapus" transform="translate(440,860)">
+<text y="-16" font-size="14" fill="#9B93AB">6. Dialog konfirmasi hapus</text>
+<rect width="360" height="300" rx="20" fill="#0A080D"/>
+<rect x="24" y="40" width="312" height="220" rx="24" fill="#2E2740"/>
+<circle cx="60" cy="86" r="16" fill="#C25560"/><path d="M53 80 H67 M57 80 V76 H63 V80 M55 80 V94 H65 V80" fill="none" stroke="#15121C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="140" font-family="Poppins, sans-serif" font-weight="600" font-size="22" fill="#EAE4F0">Hapus tugas ini?</text>
+<text x="48" y="164" font-size="13" fill="#9B93AB">Laporan UAS mobile akan</text><text x="48" y="182" font-size="13" fill="#9B93AB">dihapus permanen.</text>
+<rect x="48" y="196" width="126" height="44" rx="14" fill="none" stroke="#9B93AB"/><text x="111" y="224" text-anchor="middle" font-size="15" fill="#EAE4F0">Batal</text>
+<rect x="186" y="196" width="126" height="44" rx="14" fill="#C25560"/><text x="249" y="224" text-anchor="middle" font-size="15" font-weight="600" fill="#15121C">Hapus</text>
+</g>
+
+<g id="7-snackbar" transform="translate(840,860)">
+<text y="-16" font-size="14" fill="#9B93AB">7. Notifikasi snackbar</text>
+<rect width="360" height="300" rx="20" fill="url(#bg)"/>
+<rect x="20" y="40" width="320" height="56" rx="14" fill="#2E2740"/><circle cx="48" cy="68" r="10" fill="#5E9A98"/><path d="M43 68 L47 72 L54 64" fill="none" stroke="#15121C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="68" y="73" font-size="15" fill="#EAE4F0">Tugas disimpan</text><text x="320" y="73" text-anchor="end" font-size="14" font-weight="600" fill="#9C84C4">Lihat</text>
+<rect x="20" y="116" width="320" height="56" rx="14" fill="#2E2740"/><circle cx="48" cy="144" r="10" fill="#9B93AB"/><path d="M44 140 L52 148 M52 140 L44 148" stroke="#15121C" stroke-width="2.2" stroke-linecap="round"/><text x="68" y="149" font-size="15" fill="#EAE4F0">Tugas dihapus</text><text x="320" y="149" text-anchor="end" font-size="14" font-weight="600" fill="#9C84C4">Urungkan</text>
+<rect x="20" y="192" width="320" height="56" rx="14" fill="#2E2740"/><circle cx="48" cy="220" r="10" fill="#C25560"/><text x="48" y="226" text-anchor="middle" font-size="14" font-weight="700" fill="#15121C">!</text><text x="68" y="225" font-size="15" fill="#EAE4F0">Gagal menyimpan</text><text x="320" y="225" text-anchor="end" font-size="14" font-weight="600" fill="#9C84C4">Coba lagi</text>
+</g>
+
+<g id="8-kosong" transform="translate(1240,860)">
+<text y="-16" font-size="14" fill="#9B93AB">8. Daftar kosong</text>
+<rect width="360" height="300" rx="20" fill="url(#bg)"/>
+<circle cx="180" cy="94" r="36" fill="#2E2740"/><path d="M180 78 V110 M164 94 H196" stroke="#C77D92" stroke-width="4" stroke-linecap="round"/>
+<text x="180" y="166" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="22" fill="#EAE4F0">Belum ada tugas</text>
+<text x="180" y="194" text-anchor="middle" font-size="14" fill="#9B93AB">Ketuk tombol + untuk tugas pertamamu.</text>
+</g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3YjI4YzUzMS04MDJhLTRlYWUtYmI1My1mZTk3MjY4MWE0NDQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNxjTFJkWHYSDR5eWXeI8YEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5ZDBjMjI1ZS03NTg4LTQ0N2ItOTdlNi00ODgzYjdmZjQ5NDhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoX8kKnqwJumecgorFyzr8SAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggcCS4mNjQu+FjjaRCFqqOD56VF8Fs7Bnuc2nZvM+llMikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPANoNSFXrDypbWXDpLKE0AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIP84wDcxCvnJIvhE1X/t4afGxS10dWHHki25tJZSJ97tZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTXzZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdiMjhjNTMxLTgwMmEtNGVhZS1iYjUzLWZlOTcyNjgxYTQ0NC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjMxODdhY2Y5LTkzYzMtNDBlOS1iMWM0LTU2ZDM2ZjAyMTczZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBwJLiY2NC74WONpEIWqo4PnpUXwWzsGe5zadm8z6WUyKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggPx+joi08wNMaEXPrwwVzFhEkTykUHJSaLphKuuoZlECiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguZBGf3pJvP2+wsSfZs0U5vb5OcZFWxbr3o6qq+VBgOl0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFwIBZJLsmgEW7kpPtp9j8YJSVyQVeeMjgvbZq60ISn4+aeh/hKhTVwlxcAvZoFxFFZ80Rfc1wft4bBSANa3psQ=</c2pa:manifest></metadata></svg>
