@@ -1,10 +1,51 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
+import '../widgets/app_snackbar.dart';
 import 'main_shell.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  bool _loading = false;
+
+  Future<void> _start() async {
+    setState(() => _loading = true);
+    try {
+      // Pertama kali: buat akun anonim. Selanjutnya pakai yang sudah ada.
+      if (FirebaseAuth.instance.currentUser == null) {
+        await FirebaseAuth.instance.signInAnonymously();
+      }
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (_) => const MainShell()),
+      );
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      showAppSnackBar(
+        context,
+        e.code == 'operation-not-allowed'
+            ? 'Aktifkan login Anonymous di Firebase Console'
+            : 'Gagal masuk, cek koneksi internet',
+        type: AppSnackType.error,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      showAppSnackBar(
+        context,
+        'Terjadi kesalahan, coba lagi',
+        type: AppSnackType.error,
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,9 +72,7 @@ class SplashScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 56,
                 child: FilledButton(
-                  onPressed: () => Navigator.of(context).pushReplacement(
-                    MaterialPageRoute(builder: (_) => const  MainShell()),
-                  ),
+                  onPressed: _loading ? null : _start,
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.heather,
                     foregroundColor: AppColors.ink,
@@ -41,10 +80,22 @@ class SplashScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     ),
                   ),
-                  child: const Text(
-                    'Mulai',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  ),
+                  child: _loading
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: AppColors.ink,
+                          ),
+                        )
+                      : const Text(
+                          'Mulai',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                 ),
               ),
             ],

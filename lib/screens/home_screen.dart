@@ -1,9 +1,11 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import '../data/task_repository.dart';
 import '../models/task.dart';
 import '../theme/app_colors.dart';
-import '../widgets/task_card.dart';
 import '../widgets/app_snackbar.dart';
+import '../widgets/task_card.dart';
 import 'task_form_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -14,25 +16,59 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  static DateTime _today(int hour, [int minute = 0]) {
-    final n = DateTime.now();
-    return DateTime(n.year, n.month, n.day, hour, minute);
+  final _repo = TaskRepository.instance;
+  StreamSubscription<List<Task>>? _sub;
+  List<Task> _tasks = [];
+  String _filter = 'Semua';
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _sub = _repo.watchAll().listen(
+      (tasks) {
+        if (!mounted) return;
+        setState(() {
+          _tasks = tasks;
+          _loading = false;
+        });
+      },
+      onError: (_) {
+        if (!mounted) return;
+        setState(() => _loading = false);
+        showAppSnackBar(context, 'Gagal memuat tugas', type: AppSnackType.error);
+      },
+    );
   }
 
-  // Data contoh sementara, nanti diganti data dari database
-  final List<Task> _tasks = [
-    Task(id: 1, title: 'Laporan UAS mobile', category: 'Kuliah',
-        dueDate: _today(19), priority: Priority.tinggi),
-    Task(id: 2, title: 'Push commit hari ini', category: 'Kuliah',
-        dueDate: _today(21)),
-    Task(id: 3, title: 'Beli kopi bubuk', category: 'Pribadi',
-        dueDate: _today(16), priority: Priority.rendah, isDone: true),
-    Task(id: 4, title: 'Olahraga sore', category: 'Pribadi',
-        dueDate: _today(17, 30), priority: Priority.rendah, isDone: true),
-  ];
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
 
-  String _filter = 'Semua';
-  int _nextId = 5; // sementara, nanti id dari database
+  /// Tulis ke Firestore tanpa menunggu server: tampilan langsung berubah
+  /// lewat stream, dan saat offline data dikirim begitu koneksi kembali.
+  void _run(Future<void> action) {
+    unawaited(action.catchError((_) {
+      if (mounted) {
+        showAppSnackBar(
+          context,
+          'Gagal menyimpan, coba lagi',
+          type: AppSnackType.error,
+        );
+      }
+    }));
+  }
+
+  List<Task> get _visible => switch (_filter) {
+        'Aktif' => _tasks.where((t) => !t.isDone).toList(),
+        'Selesai' => _tasks.where((t) => t.isDone).toList(),
+        _ => _tasks,
+      };
+
+  void _toggle(Task task) =>
+      _run(_repo.update(task.copyWith(isDone: !task.isDone)));
 
   Future<void> _openForm([Task? task]) async {
     final result = await Navigator.of(context).push<TaskFormResult>(
@@ -42,41 +78,20 @@ class _HomeScreenState extends State<HomeScreen> {
 
     if (result.deleted) {
       final removed = task!;
-      setState(() => _tasks.removeWhere((t) => t.id == removed.id));
+      _run(_repo.delete(removed.id!));
       showAppSnackBar(
         context,
         'Tugas dihapus',
         type: AppSnackType.info,
         actionLabel: 'Urungkan',
-        onAction: () {
-          if (mounted) setState(() => _tasks.add(removed));
-        },
+        onAction: () => _run(_repo.restore(removed)),
       );
       return;
     }
 
     final saved = result.task!;
-    setState(() {
-      if (task == null) {
-        _tasks.add(saved.copyWith(id: _nextId++));
-      } else {
-        final i = _tasks.indexWhere((t) => t.id == saved.id);
-        _tasks[i] = saved;
-      }
-    });
+    _run(task == null ? _repo.add(saved) : _repo.update(saved));
     showAppSnackBar(context, 'Tugas disimpan');
-  }
-  List<Task> get _visible => switch (_filter) {
-        'Aktif' => _tasks.where((t) => !t.isDone).toList(),
-        'Selesai' => _tasks.where((t) => t.isDone).toList(),
-        _ => _tasks,
-      };
-
-  void _toggle(Task task) {
-    setState(() {
-      final i = _tasks.indexWhere((t) => t.id == task.id);
-      _tasks[i] = task.copyWith(isDone: !task.isDone);
-    });
   }
 
   @override
@@ -111,7 +126,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: LinearProgressIndicator(
                   value: total == 0 ? 0 : done / total,
                   minHeight: 6,
-                  backgroundColor:  AppColors.track,
+                  backgroundColor: AppColors.track,
                   color: AppColors.verdigris,
                 ),
               ),
@@ -127,7 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       showCheckmark: false,
                       onSelected: (_) => setState(() => _filter = label),
                       selectedColor: AppColors.heather,
-                      backgroundColor:  AppColors.chip,
+                      backgroundColor: AppColors.chip,
                       side: BorderSide.none,
                       shape: const StadiumBorder(),
                       labelStyle: TextStyle(
@@ -141,21 +156,29 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(height: 16),
               Expanded(
-                child: visible.isEmpty
+                child: _loading
                     ? const Center(
-                        child: Text(
-                          'Belum ada tugas',
-                          style: TextStyle(color: AppColors.textMuted),
+                        child: CircularProgressIndicator(
+                          color: AppColors.heather,
                         ),
                       )
-                    : ListView.builder(
-                        itemCount: visible.length,
-                        itemBuilder: (_, i) => TaskCard(
-                          task: visible[i],
-                          onToggle: () => _toggle(visible[i]),
-                          onTap: () => _openForm(visible[i]),
-                        ),
-                      ),
+                    : visible.isEmpty
+                        ? const Center(
+                            child: Text(
+                              'Belum ada tugas.\nKetuk + untuk menambah.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppColors.textMuted),
+                            ),
+                          )
+                        : ListView.builder(
+                            padding: const EdgeInsets.only(bottom: 96),
+                            itemCount: visible.length,
+                            itemBuilder: (_, i) => TaskCard(
+                              task: visible[i],
+                              onToggle: () => _toggle(visible[i]),
+                              onTap: () => _openForm(visible[i]),
+                            ),
+                          ),
               ),
             ],
           ),
