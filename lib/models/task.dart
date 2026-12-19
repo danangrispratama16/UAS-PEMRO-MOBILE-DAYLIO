@@ -1,7 +1,9 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 enum Priority { rendah, sedang, tinggi }
 
 class Task {
-  final int? id;
+  final String? id;
   final String title;
   final String description;
   final DateTime dueDate;
@@ -20,7 +22,7 @@ class Task {
   });
 
   Task copyWith({
-    int? id,
+    String? id,
     String? title,
     String? description,
     DateTime? dueDate,
@@ -39,23 +41,23 @@ class Task {
     );
   }
 
+  /// Data yang disimpan ke Firestore (id jadi nama dokumen, bukan field).
   Map<String, Object?> toMap() => {
-        'id': id,
         'title': title,
         'description': description,
-        'due_date': dueDate.toIso8601String(),
+        'due_date': Timestamp.fromDate(dueDate),
         'category': category,
         'priority': priority.index,
-        'is_done': isDone ? 1 : 0,
+        'is_done': isDone,
       };
 
-  factory Task.fromMap(Map<String, Object?> m) => Task(
-        id: m['id'] as int?,
-        title: m['title'] as String,
-        description: (m['description'] as String?) ?? '',
-        dueDate: DateTime.parse(m['due_date'] as String),
-        category: m['category'] as String,
-        priority: Priority.values[m['priority'] as int],
-        isDone: (m['is_done'] as int) == 1,
+  factory Task.fromMap(String id, Map<String, dynamic> data) => Task(
+        id: id,
+        title: data['title'] as String,
+        description: (data['description'] as String?) ?? '',
+        dueDate: (data['due_date'] as Timestamp).toDate(),
+        category: data['category'] as String,
+        priority: Priority.values[data['priority'] as int],
+        isDone: (data['is_done'] as bool?) ?? false,
       );
 }
