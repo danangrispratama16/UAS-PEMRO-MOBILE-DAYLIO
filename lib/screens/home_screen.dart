@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import '../models/task.dart';
 import '../theme/app_colors.dart';
 import '../widgets/task_card.dart';
+import '../widgets/app_snackbar.dart';
+import 'task_form_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,7 +32,40 @@ class _HomeScreenState extends State<HomeScreen> {
   ];
 
   String _filter = 'Semua';
+  int _nextId = 5; // sementara, nanti id dari database
 
+  Future<void> _openForm([Task? task]) async {
+    final result = await Navigator.of(context).push<TaskFormResult>(
+      MaterialPageRoute(builder: (_) => TaskFormScreen(task: task)),
+    );
+    if (result == null || !mounted) return;
+
+    if (result.deleted) {
+      final removed = task!;
+      setState(() => _tasks.removeWhere((t) => t.id == removed.id));
+      showAppSnackBar(
+        context,
+        'Tugas dihapus',
+        type: AppSnackType.info,
+        actionLabel: 'Urungkan',
+        onAction: () {
+          if (mounted) setState(() => _tasks.add(removed));
+        },
+      );
+      return;
+    }
+
+    final saved = result.task!;
+    setState(() {
+      if (task == null) {
+        _tasks.add(saved.copyWith(id: _nextId++));
+      } else {
+        final i = _tasks.indexWhere((t) => t.id == saved.id);
+        _tasks[i] = saved;
+      }
+    });
+    showAppSnackBar(context, 'Tugas disimpan');
+  }
   List<Task> get _visible => switch (_filter) {
         'Aktif' => _tasks.where((t) => !t.isDone).toList(),
         'Selesai' => _tasks.where((t) => t.isDone).toList(),
@@ -118,6 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         itemBuilder: (_, i) => TaskCard(
                           task: visible[i],
                           onToggle: () => _toggle(visible[i]),
+                          onTap: () => _openForm(visible[i]),
                         ),
                       ),
               ),
@@ -126,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {}, // diisi di commit berikutnya (form tambah tugas)
+        onPressed: () => _openForm(),
         backgroundColor: AppColors.driedRose,
         foregroundColor: AppColors.ink,
         shape: const CircleBorder(),
