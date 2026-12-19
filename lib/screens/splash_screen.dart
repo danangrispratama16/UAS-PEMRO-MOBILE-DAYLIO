@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_snackbar.dart';
 import 'main_shell.dart';
-
+import 'package:flutter/foundation.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -27,15 +27,17 @@ class _SplashScreenState extends State<SplashScreen> {
         MaterialPageRoute(builder: (_) => const MainShell()),
       );
     } on FirebaseAuthException catch (e) {
+      debugPrint('Auth error: ${e.code} | ${e.message}');
       if (!mounted) return;
       setState(() => _loading = false);
-      showAppSnackBar(
-        context,
-        e.code == 'operation-not-allowed'
-            ? 'Aktifkan login Anonymous di Firebase Console'
-            : 'Gagal masuk, cek koneksi internet',
-        type: AppSnackType.error,
-      );
+      final message = switch (e.code) {
+        'operation-not-allowed' ||
+        'admin-restricted-operation' =>
+          'Aktifkan login Anonymous di Firebase Console',
+        'network-request-failed' => 'Tidak ada koneksi ke server Firebase',
+        _ => 'Gagal masuk (${e.code})',
+      };
+      showAppSnackBar(context, message, type: AppSnackType.error);
     } catch (_) {
       if (!mounted) return;
       setState(() => _loading = false);
