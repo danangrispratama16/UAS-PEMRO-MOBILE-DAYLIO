@@ -4,4 +4,4 @@ const String kAppTagline = 'Satu hari, satu daftar.';
 
 /// Lokasi file logo. Nanti ganti ke file logo kamu, misalnya
 /// 'assets/images/logo.png' atau 'assets/images/logo.svg'.
-const String kLogoAsset = 'assets/images/doday-icon.svg';
+const String kLogoAsset = 'assets/images/daylio-logo.png';

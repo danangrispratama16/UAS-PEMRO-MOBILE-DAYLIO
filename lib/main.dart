@@ -21,7 +21,7 @@ class DoDayApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: KAppName,
+      title: kAppName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       builder: (context, child) => GradientBackground(child: child!),

@@ -1,5 +1,4 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_snackbar.dart';
@@ -62,12 +61,12 @@ class _SplashScreenState extends State<SplashScreen> {
               const AppLogo(size: 160),
               const SizedBox(height: 24),
               const Text(
-                KAppName,
+                kAppName,
                 style: TextStyle(fontSize: 40, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
               const Text(
-                KAppTagline,
+                kAppTagline,
                 style: TextStyle(fontSize: 15, color: AppColors.textMuted),
               ),
               const Spacer(),
