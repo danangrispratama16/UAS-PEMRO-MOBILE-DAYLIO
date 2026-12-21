@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="do_day_app"
+        android:label="Daylio"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

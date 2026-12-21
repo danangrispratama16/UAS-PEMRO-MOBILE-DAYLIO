@@ -5,6 +5,8 @@ import 'firebase_options.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/gradient_background.dart';
+import 'config/app_info.dart';
+
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +21,7 @@ class DoDayApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Do Day',
+      title: KAppName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       builder: (context, child) => GradientBackground(child: child!),

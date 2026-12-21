@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_snackbar.dart';
+import '../config/app_info.dart';
+import '../widgets/app_logo.dart';
 import 'main_shell.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -57,15 +59,15 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             children: [
               const Spacer(),
-              SvgPicture.asset('assets/images/doday-icon.svg', width: 160),
+              const AppLogo(size: 160),
               const SizedBox(height: 24),
               const Text(
-                'Do Day',
+                KAppName,
                 style: TextStyle(fontSize: 40, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
               const Text(
-                'Satu hari, satu daftar.',
+                KAppTagline,
                 style: TextStyle(fontSize: 15, color: AppColors.textMuted),
               ),
               const Spacer(),
