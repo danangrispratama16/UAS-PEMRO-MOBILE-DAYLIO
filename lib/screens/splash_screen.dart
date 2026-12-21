@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
 import '../widgets/app_snackbar.dart';
 import 'main_shell.dart';
-import 'package:flutter/foundation.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
