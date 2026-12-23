@@ -1,4 +1,5 @@
-# do_day_app
+# Daylio
+
 
 A new Flutter project.
 
