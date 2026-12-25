@@ -1,10 +1,11 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import '../theme/app_colors.dart';
-import '../widgets/app_snackbar.dart';
 import '../config/app_info.dart';
 import '../widgets/app_logo.dart';
-import 'main_shell.dart';
+import 'auth_gate.dart';
+
+/// Animasi pembuka, lalu otomatis lanjut ke AuthGate:
+/// sudah login -> Beranda, belum login -> halaman Login.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -12,95 +13,139 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
-  bool _loading = false;
+class _SplashScreenState extends State<SplashScreen>
+    with TickerProviderStateMixin {
+  late final AnimationController _in = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400),
+  );
+  late final AnimationController _out = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 350),
+  );
 
-  Future<void> _start() async {
-    setState(() => _loading = true);
-    try {
-      // Pertama kali: buat akun anonim. Selanjutnya pakai yang sudah ada.
-      if (FirebaseAuth.instance.currentUser == null) {
-        await FirebaseAuth.instance.signInAnonymously();
-      }
-      if (!mounted) return;
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => const MainShell()),
-      );
-    } on FirebaseAuthException catch (e) {
-      debugPrint('Auth error: ${e.code} | ${e.message}');
-      if (!mounted) return;
-      setState(() => _loading = false);
-      final message = switch (e.code) {
-        'operation-not-allowed' ||
-        'admin-restricted-operation' =>
-          'Aktifkan login Anonymous di Firebase Console',
-        'network-request-failed' => 'Tidak ada koneksi ke server Firebase',
-        _ => 'Gagal masuk (${e.code})',
-      };
-      showAppSnackBar(context, message, type: AppSnackType.error);
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _loading = false);
-      showAppSnackBar(
-        context,
-        'Terjadi kesalahan, coba lagi',
-        type: AppSnackType.error,
-      );
-    }
+  late final Animation<double> _logoFade = CurvedAnimation(
+    parent: _in,
+    curve: const Interval(0.0, 0.35, curve: Curves.easeOut),
+  );
+  late final Animation<double> _logoScale = Tween<double>(
+    begin: 0.6,
+    end: 1.0,
+  ).animate(CurvedAnimation(
+    parent: _in,
+    curve: const Interval(0.0, 0.55, curve: Curves.easeOutBack),
+  ));
+  late final Animation<double> _titleFade = CurvedAnimation(
+    parent: _in,
+    curve: const Interval(0.4, 0.75, curve: Curves.easeOut),
+  );
+  late final Animation<Offset> _titleSlide = Tween<Offset>(
+    begin: const Offset(0, 0.3),
+    end: Offset.zero,
+  ).animate(CurvedAnimation(
+    parent: _in,
+    curve: const Interval(0.4, 0.75, curve: Curves.easeOutCubic),
+  ));
+  late final Animation<double> _tagFade = CurvedAnimation(
+    parent: _in,
+    curve: const Interval(0.65, 1.0, curve: Curves.easeOut),
+  );
+
+  // Saat keluar: isi splash memudar dan sedikit membesar.
+  late final Animation<double> _outFade =
+      Tween<double>(begin: 1, end: 0).animate(_out);
+  late final Animation<double> _outScale =
+      Tween<double>(begin: 1, end: 1.05).animate(_out);
+
+  @override
+  void initState() {
+    super.initState();
+    _run();
+  }
+
+  Future<void> _run() async {
+    await _in.forward();
+    await Future.delayed(const Duration(milliseconds: 450));
+    if (!mounted) return;
+    await _out.forward();
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        transitionDuration: Duration.zero,
+        pageBuilder: (_, _, _) => const AuthGate(),
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _in.dispose();
+    _out.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              const Spacer(),
-              const AppLogo(size: 160),
-              const SizedBox(height: 24),
-              const Text(
-                kAppName,
-                style: TextStyle(fontSize: 40, fontWeight: FontWeight.w600),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                kAppTagline,
-                style: TextStyle(fontSize: 15, color: AppColors.textMuted),
-              ),
-              const Spacer(),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: FilledButton(
-                  onPressed: _loading ? null : _start,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.heather,
-                    foregroundColor: AppColors.ink,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+        child: FadeTransition(
+          opacity: _outFade,
+          child: ScaleTransition(
+            scale: _outScale,
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                children: [
+                  const Spacer(),
+                  FadeTransition(
+                    opacity: _logoFade,
+                    child: ScaleTransition(
+                      scale: _logoScale,
+                      child: const AppLogo(size: 160),
                     ),
                   ),
-                  child: _loading
-                      ? const SizedBox(
-                          width: 22,
-                          height: 22,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            color: AppColors.ink,
-                          ),
-                        )
-                      : const Text(
-                          'Mulai',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
+                  const SizedBox(height: 24),
+                  FadeTransition(
+                    opacity: _titleFade,
+                    child: SlideTransition(
+                      position: _titleSlide,
+                      child: const Text(
+                        kAppName,
+                        style: TextStyle(
+                          fontSize: 40,
+                          fontWeight: FontWeight.w600,
                         ),
-                ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  FadeTransition(
+                    opacity: _tagFade,
+                    child: const Text(
+                      kAppTagline,
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ),
+                  const Spacer(),
+                  FadeTransition(
+                    opacity: _tagFade,
+                    child: const SizedBox(
+                      width: 26,
+                      height: 26,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: AppColors.heather,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

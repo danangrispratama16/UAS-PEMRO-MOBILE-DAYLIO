@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import '../widgets/drop_in.dart';
 import '../widgets/wheel_nav.dart';
+import 'calendar_screen.dart';
 import 'home_screen.dart';
-import 'placeholder_screen.dart';
+import 'profile_screen.dart';
+import 'stats_screen.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -18,7 +21,14 @@ class _MainShellState extends State<MainShell> {
     NavItem(Icons.checklist_rounded, 'Beranda'),
     NavItem(Icons.calendar_month_rounded, 'Kalender'),
     NavItem(Icons.bar_chart_rounded, 'Statistik'),
-    NavItem(Icons.info_outline_rounded, 'Tentang'),
+    NavItem(Icons.person_rounded, 'Profil'),
+  ];
+
+  static const _pages = <Widget>[
+    HomeScreen(),
+    CalendarScreen(),
+    StatsScreen(),
+    ProfileScreen(),
   ];
 
   void _go(int i) {
@@ -45,26 +55,12 @@ class _MainShellState extends State<MainShell> {
             controller: _pageController,
             scrollDirection: Axis.vertical,
             physics: const NeverScrollableScrollPhysics(),
-            children: const [
-              _KeepAlive(child: HomeScreen()),
-              _KeepAlive(
-                child: PlaceholderScreen(
-                  title: 'Kalender',
-                  icon: Icons.calendar_month_rounded,
+            children: [
+              for (var i = 0; i < _pages.length; i++)
+                PageScope(
+                  active: _index == i,
+                  child: _KeepAlive(child: _pages[i]),
                 ),
-              ),
-              _KeepAlive(
-                child: PlaceholderScreen(
-                  title: 'Statistik',
-                  icon: Icons.bar_chart_rounded,
-                ),
-              ),
-              _KeepAlive(
-                child: PlaceholderScreen(
-                  title: 'Tentang',
-                  icon: Icons.info_outline_rounded,
-                ),
-              ),
             ],
           ),
           WheelNav(items: _items, currentIndex: _index, onSelected: _go),
@@ -74,7 +70,7 @@ class _MainShellState extends State<MainShell> {
   }
 }
 
-/// Menjaga state tiap halaman (misalnya centang tugas) saat berpindah halaman.
+/// Menjaga state tiap halaman saat berpindah halaman.
 class _KeepAlive extends StatefulWidget {
   final Widget child;
   const _KeepAlive({required this.child});
