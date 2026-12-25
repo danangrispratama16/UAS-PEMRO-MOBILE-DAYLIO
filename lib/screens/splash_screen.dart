@@ -97,6 +97,7 @@ class _SplashScreenState extends State<SplashScreen>
               padding: const EdgeInsets.all(24),
               child: Column(
                 children: [
+                  const SizedBox(width: double.infinity),
                   const Spacer(),
                   FadeTransition(
                     opacity: _logoFade,
