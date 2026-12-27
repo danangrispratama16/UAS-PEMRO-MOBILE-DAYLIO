@@ -110,7 +110,7 @@ APK release dapat diunduh di GitHub Releases:
 🔗 Daylio.apk — v1.0.0
 
 Video Penjelasan
-🔗 Video Demo Daylio (Google Drive)
+🔗 Video Demo Daylio (https://drive.google.com/file/d/13GYwZ0jeSC6D5RlJPmTlWSTVPriWw4V3/view?usp=drivesdk)
 
 Lisensi
 Proyek ini dibuat untuk memenuhi UAS mata kuliah Pemrograman Mobile, Program Studi Sistem Informasi, UIN Sulthan Thaha Saifuddin Jambi.
